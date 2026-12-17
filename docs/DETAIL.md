@@ -53,7 +53,7 @@
 
 - `catalog/list/with/progress?user_id=0&type=0`：返回目录树，节点包括 `id`、`title`、`children`、`progress`（0–100）。
 - 叶子节点（没有 `children`）的 `id` 是 `catalogId`；`progress<100` 或缺失视为未完成。
-- `textbook/course/{courseId}/content/{catalogId}/list?content_type=2`：返回该叶子的 content 条目（`data` 或 `data.list`）。
+- `textbook/course/{courseId}/content/{catalogId}/list?content_type=2`：返回该叶子的 content 条目（`data` 或 `data.list`）；条目有 `id`、`type`、`content` 等，`content` 是 JSON 字符串（`text` 或 `paragraphs`，HTML），标题要从其中提取。
 - `question/echo/content/{contentId}/answer?content_type=2&biz_id={courseId}`：返回题目与作答记录（`questionVOList`、`questionAnswerItemVOList`、`answerCount`、`rightRate`）。
 - 扫描解析的纯函数在 [`lib/catalog.mjs`](../lib/catalog.mjs)（`flattenCatalogLeaves` / `summarizeCatalog` / `contentItems`）。
 

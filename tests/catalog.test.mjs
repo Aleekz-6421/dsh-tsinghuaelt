@@ -81,6 +81,24 @@ test('contentItems accepts the observed data shapes', () => {
   assert.deepEqual(contentItems({ code: 500 }), [])
 })
 
+test('contentItems derives a plain-text label from JSON content when no title exists', () => {
+  const payload = {
+    code: 200,
+    data: [
+      { id: 11, type: 2, seq: 1, content: JSON.stringify({ text: '<p>Reading A</p>' }) },
+      { id: 12, type: 6, content: JSON.stringify({ text: '<p>Paragraph &amp; notes</p>' }) },
+      { id: 13, type: 13, content: JSON.stringify({ paragraphs: [{ content: '<p>First paragraph</p>' }] }) },
+      { id: 14, content: 'not-json plain label' },
+    ],
+  }
+  assert.deepEqual(contentItems(payload), [
+    { contentId: 11, title: 'Reading A' },
+    { contentId: 12, title: 'Paragraph & notes' },
+    { contentId: 13, title: 'First paragraph' },
+    { contentId: 14, title: 'not-json plain label' },
+  ])
+})
+
 test('readerUrl builds the student reader route', () => {
   assert.equal(
     readerUrl('900', '1001', '2002'),

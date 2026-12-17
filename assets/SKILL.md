@@ -19,7 +19,7 @@
 1. **只读盘点**：在当前已登录的课程阅读器页面取 `courseId`，用页面 `localStorage.eltUserToken` 作 `elt-user-token` 调
    `GET ${API}/course/${courseId}/catalog/list/with/progress?user_id=0&type=0`；
    递归取没有 `children` 的叶子节点，`Number(progress) < 100`（或 progress 缺失）为未完成；再对各未完成叶子调
-   `GET ${API}/textbook/course/${courseId}/content/${catalogId}/list?content_type=2` 得到内容项数/标题。
+   `GET ${API}/textbook/course/${courseId}/content/${catalogId}/list?content_type=2` 得到内容项数/标题；条目的 `content` 是 JSON 字符串（`text` 或 `paragraphs[].content`，HTML），没有 `title` 字段时要从中提取纯文本。
    这一步只 fetch、不点 Submit/Retry、不录音、不提交。
 2. **先汇报**：未完成叶子数、总叶子数、涉及内容项数，每项 `path — progress — 内容数/标题`；并说明哪些是已提交、哪些是未做/待进入确认。
 3. **只问数量** → 报告完停止。用户明确说“把未完成都做了 / 一键批量 / 按清单全做”后，才按清单逐项：阅读/作答 → `Submit` → 回读 `answerData` → 重拉目录进度确认。**默认不自动重试**：首次未满分先报告错题等确认；`Retry`、口语录音、覆盖已有 `answerCount > 0` 记录都要单独授权（或事先明确允许及上限）。遇到未知题型、页面结构变化、连续 3 次无进展立即停下报告。

@@ -41,9 +41,13 @@ const contentResp = await (await fetch(
   `${API}/textbook/course/${courseId}/content/${leaf.id}/list?content_type=2`,
   { headers: H }
 )).json()
-// 常见形状：data 数组，或 data.list 数组；条目里有 id（contentId）和标题。
+// 常见形状：data 数组，或 data.list 数组。
+// 条目形如 { id, type, seq, answerNum, content }——注意没有 title 字段；
+// content 是 JSON 字符串：{"text":"<p>...</p>"} 或 {"paragraphs":[{"content":"<p>...</p>"}]}。
+// 提取 text 或第一个 paragraph 的 content，去掉 HTML 标签作为内容项标题。
 ```
 
+- **不要把 `content` 当普通字符串直接原样当标题**（它是 JSON + HTML）；先解析 JSON，取 `text` 或 `paragraphs[].content`，去标签、压空白后再当短标题。`lib/catalog.mjs` 的 `contentItems` 已按此处理，并有对应的 fixture 测试。
 - 对每个未完成叶子，报告：`path`（父级标题 > 叶子标题）、`progress`、`contentCount` 和内容项标题（最多列 10 个，超出说“等 N 个”）。
 - 统计口径分开写，别混：
   - **未完成目录节点数** = 未完成叶子数；
