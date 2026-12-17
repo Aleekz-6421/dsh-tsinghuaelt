@@ -1,0 +1,3 @@
+# This repository is a DSH skill package (documentation + skill files).
+# Exclude it from GitHub's language statistics.
+* linguist-documentation

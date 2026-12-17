@@ -1,0 +1,63 @@
+{
+  "name": "dsh-tsinghuaelt",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A DSH skill bundle for the Tsinghua University Press English Online (清华社英语在线) student reader: scan pending tasks, batch-complete exercises, verify scores, and submit only with consent.",
+  "type": "module",
+  "main": "./index.js",
+  "exports": {
+    ".": "./index.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    "./docs/DETAIL.md": "./docs/DETAIL.md",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./package.json": "./package.json"
+  },
+  "icon": "./icon.svg",
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "tsinghuaelt",
+    "english-online",
+    "course-tasks",
+    "task-scan",
+    "automation"
+  ],
+  "license": "MIT",
+  "author": "Aleekz-6421",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Aleekz-6421/dsh-tsinghuaelt.git"
+  },
+  "homepage": "https://github.com/Aleekz-6421/dsh-tsinghuaelt#readme",
+  "bugs": {
+    "url": "https://github.com/Aleekz-6421/dsh-tsinghuaelt/issues"
+  },
+  "files": [
+    "index.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "README.md",
+    "CHANGELOG.md",
+    "SECURITY.md",
+    "LICENSE",
+    "icon.svg",
+    "assets",
+    "docs",
+    "lib",
+    "tests"
+  ],
+  "scripts": {
+    "test": "node --test"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "engines": {
+    "node": ">=20",
+    "dsh": "^0.3.0-rc.3"
+  }
+}

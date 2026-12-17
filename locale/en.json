@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Tsinghua English Online helper",
+    "description": "Adds the dsh-tsinghuaelt skill for the Tsinghua University Press English Online (清华社英语在线) student reader. It scans pending course tasks and reports unfinished catalog leaves/content items, then batch-completes them after the user authorizes it: choice, fill-in-blank, drag-match, ordering, short-answer, oral-recording and vocabulary-table exercises in the logged-in browser. It verifies scores through the page's own answer API and submits only when authorized; Retry and another Submit count as new attempts and need the same authorization. Requires computer-use tools and an existing login; it is not a general answer bank.",
+    "detail": "docs/DETAIL.md"
+  }
+}
