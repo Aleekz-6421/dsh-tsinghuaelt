@@ -79,6 +79,8 @@ await new Promise(r=>setTimeout(r,250));
 
 ## 录音（`oral_simple_speak`）
 
+默认（用户已授权批量/提交）：每道口语题录约 3 秒静音/环境音，作为空白录音提交。若用户说“口语题我自己录”，不要自动录音，停下让用户手动录。
+
 ```js
 (async()=>{
   let ds=()=>[...document.querySelectorAll('.oral-brief-course-do')];
